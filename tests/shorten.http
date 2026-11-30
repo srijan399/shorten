@@ -2,5 +2,5 @@ POST http://localhost:8090/shorten
 Content-Type: application/json
 
 {
-  "url": "https://github.com/srijan399"
+  "long_url": "https://github.com/prayas-35"
 }

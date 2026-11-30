@@ -2,33 +2,44 @@ package controllers
 
 import (
 	"encoding/json"
+	"errors"
+	"log"
 	"net/http"
 	"net/url"
-	"urlshortener/store"
+
 	"urlshortener/types"
+	"urlshortener/utils/crud"
+
+	"github.com/jackc/pgx/v5"
 )
 
 type Handler struct {
-	Store   *store.Store
-	BaseURL string // e.g. "http://localhost:8090", no trailing slash
+	BaseURL string
 }
 
 func (h *Handler) HandleShorten(res http.ResponseWriter, req *http.Request) {
-	req.Body = http.MaxBytesReader(res, req.Body, 1<<20) // 1 MB cap
+	req.Body = http.MaxBytesReader(res, req.Body, 1<<20)
 
-	var longURL types.LongURL
-	if err := json.NewDecoder(req.Body).Decode(&longURL); err != nil {
+	var input types.LongURL
+	if err := json.NewDecoder(req.Body).Decode(&input); err != nil {
 		http.Error(res, "Input body corrupted.", http.StatusBadRequest)
 		return
 	}
 
-	u, err := url.ParseRequestURI(longURL.URL)
+	u, err := url.ParseRequestURI(input.URL)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		http.Error(res, "Invalid URL.", http.StatusBadRequest)
 		return
 	}
 
-	code, existed := h.Store.Shorten(longURL.URL)
+	// CRUD owns the transaction and handles concurrent duplicate URLs.
+	// Pass the request context through to the database.
+	code, existed, err := crud.Shorten(req.Context(), input.URL)
+	if err != nil {
+		log.Printf("shorten URL: %v", err)
+		http.Error(res, "Database failure.", http.StatusInternalServerError)
+		return
+	}
 
 	status := http.StatusCreated
 	if existed {
@@ -37,17 +48,28 @@ func (h *Handler) HandleShorten(res http.ResponseWriter, req *http.Request) {
 
 	res.Header().Set("Content-Type", "application/json")
 	res.WriteHeader(status)
-	json.NewEncoder(res).Encode(types.ShortenResponse{
+
+	if err := json.NewEncoder(res).Encode(types.ShortenResponse{
 		ShortURL: h.BaseURL + "/" + code,
-	})
+	}); err != nil {
+		log.Printf("write shorten response: %v", err)
+	}
 }
 
 func (h *Handler) HandleRedirect(res http.ResponseWriter, req *http.Request) {
-	hash := req.PathValue("hash")
-	longURL, ok := h.Store.Get(hash)
-	if !ok {
+	code := req.PathValue("hash")
+
+	// Resolve the code from PostgreSQL instead of the in-memory store.
+	longURL, err := crud.GetLongURL(req.Context(), code)
+	if errors.Is(err, pgx.ErrNoRows) {
 		http.NotFound(res, req)
 		return
 	}
+	if err != nil {
+		log.Printf("resolve short code: %v", err)
+		http.Error(res, "Database failure.", http.StatusInternalServerError)
+		return
+	}
+
 	http.Redirect(res, req, longURL, http.StatusFound)
 }

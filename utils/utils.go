@@ -6,7 +6,7 @@ import (
 
 const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-func ToBase62(id uint64) string {
+func ToBase62(id int) string {
 	if id == 0 {
 		return string(alphabet[0])
 	}

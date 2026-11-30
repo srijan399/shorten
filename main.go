@@ -10,7 +10,6 @@ import (
 	"time"
 	"urlshortener/controllers"
 	"urlshortener/internal/db"
-	"urlshortener/store"
 )
 
 func main() {
@@ -33,7 +32,7 @@ func main() {
 		return
 	}
 
-	h := &controllers.Handler{Store: store.New(), BaseURL: baseURL}
+	h := &controllers.Handler{BaseURL: baseURL}
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /{$}", func(res http.ResponseWriter, req *http.Request) {

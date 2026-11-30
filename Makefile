@@ -6,3 +6,7 @@ stop-db:
 	docker compose down
 	@echo "Database services stopped but persists data"
 
+start-db-services:
+	docker compose up -d
+	@echo "LOG: postgres Data Service started with pgAdmin"
+
