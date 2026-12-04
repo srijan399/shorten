@@ -1,0 +1,94 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: benchmarks/redirect.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 50 max VUs, 1m30s max duration (incl. graceful stop):
+              * redirects: 20.00 iterations/s for 1m0s (maxVUs: 10-50, gracefulStop: 30s)
+
+
+running (0m01.0s), 00/10 VUs, 20 complete and 0 interrupted iterations
+redirects   [   2% ] 00/10 VUs  0m01.0s/1m0s  20.00 iters/s
+
+running (0m02.0s), 00/10 VUs, 40 complete and 0 interrupted iterations
+redirects   [   3% ] 00/10 VUs  0m02.0s/1m0s  20.00 iters/s
+
+running (0m03.0s), 00/10 VUs, 60 complete and 0 interrupted iterations
+redirects   [   5% ] 00/10 VUs  0m03.0s/1m0s  20.00 iters/s
+
+running (0m04.0s), 00/10 VUs, 80 complete and 0 interrupted iterations
+redirects   [   7% ] 00/10 VUs  0m04.0s/1m0s  20.00 iters/s
+
+running (0m05.0s), 00/10 VUs, 100 complete and 0 interrupted iterations
+redirects   [   8% ] 00/10 VUs  0m05.0s/1m0s  20.00 iters/s
+
+running (0m06.0s), 00/10 VUs, 120 complete and 0 interrupted iterations
+redirects   [  10% ] 00/10 VUs  0m06.0s/1m0s  20.00 iters/s
+
+running (0m07.0s), 00/10 VUs, 140 complete and 0 interrupted iterations
+redirects   [  12% ] 00/10 VUs  0m07.0s/1m0s  20.00 iters/s
+
+running (0m08.0s), 00/10 VUs, 160 complete and 0 interrupted iterations
+redirects   [  13% ] 00/10 VUs  0m08.0s/1m0s  20.00 iters/s
+
+running (0m09.0s), 00/10 VUs, 180 complete and 0 interrupted iterations
+redirects   [  15% ] 00/10 VUs  0m09.0s/1m0s  20.00 iters/s
+
+running (0m10.0s), 00/10 VUs, 200 complete and 0 interrupted iterations
+redirects   [  17% ] 00/10 VUs  0m10.0s/1m0s  20.00 iters/s
+
+running (0m11.0s), 00/10 VUs, 220 complete and 0 interrupted iterations
+redirects   [  18% ] 00/10 VUs  0m11.0s/1m0s  20.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 460     40.121164/s
+    checks_succeeded...: 100.00% 460 out of 460
+    checks_failed......: 0.00%   0 out of 460
+
+    ✓ returns 302
+    ✓ has redirect destination
+
+    HTTP
+    http_req_duration..............: avg=1.72ms med=1.78ms p(95)=2.63ms max=3.62ms
+      { expected_response:true }...: avg=1.72ms med=1.78ms p(95)=2.63ms max=3.62ms
+    http_req_failed................: 0.00% 0 out of 230
+    http_reqs......................: 230   20.060582/s
+
+    EXECUTION
+    dropped_iterations.............: 0     0/s
+    iteration_duration.............: avg=2.13ms med=2.2ms  p(95)=3.16ms max=4.31ms
+    iterations.....................: 230   20.060582/s
+    vus............................: 0     min=0        max=0 
+    vus_max........................: 10    min=10       max=10
+
+    NETWORK
+    data_received..................: 65 kB 5.7 kB/s
+    data_sent......................: 17 kB 1.4 kB/s
+
+
+
+
+running (0m11.5s), 00/10 VUs, 230 complete and 0 interrupted iterations
+redirects ✗ [  19% ] 00/10 VUs  0m11.5s/1m0s  20.00 iters/s
+time="2026-12-05T02:02:54+09:00" level=error msg="test run was aborted because k6 received a 'interrupt' signal"

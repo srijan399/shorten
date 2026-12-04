@@ -13,12 +13,14 @@ import (
 )
 
 func main() {
+	// setup base url
 	baseURL := os.Getenv("BASE_URL")
 	if baseURL == "" {
 		baseURL = "http://localhost:8090"
 	}
 	baseURL = strings.TrimRight(baseURL, "/")
 
+	// connect db
 	if err := db.ConnectMain(); err != nil {
 		log.Fatal(err)
 	}
@@ -27,20 +29,37 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
+	rdcontext := context.Background()
+	err := db.InitRedis(rdcontext)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Redis.Close()
+
+	// seed db
 	if err := db.InitSchema(ctx); err != nil {
 		log.Print(err)
 		return
 	}
 
-	h := &controllers.Handler{BaseURL: baseURL}
+	h := &controllers.Handler{
+		BaseURL:      baseURL,
+		CacheEnabled: os.Getenv("CACHE_ENABLED") != "false",
+	}
 	mux := http.NewServeMux()
 
+	// home route '/'
 	mux.HandleFunc("GET /{$}", func(res http.ResponseWriter, req *http.Request) {
 		fmt.Fprint(res, "Home: Welcome to URL Shortening service")
 	})
+
+	// posting long url to server
 	mux.HandleFunc("POST /shorten", h.HandleShorten)
+
+	// handler for short url
 	mux.HandleFunc("GET /{hash}", h.HandleRedirect)
 
+	// server log
 	srv := &http.Server{
 		Addr:              ":8090",
 		Handler:           mux,
