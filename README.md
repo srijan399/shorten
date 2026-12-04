@@ -1,4 +1,6 @@
 # URL shortener
+### inspiration behind: 
+was going through alex xu's book - read the chapter on url shortening and decided to implement from first principles in go.
 
 A Go URL shortener backed by PostgreSQL, with Redis cache-aside lookups on redirects.
 
@@ -166,55 +168,3 @@ echo "Cache-miss trial 1: exit=$result"
 ```
 
 Verify `source=cache_miss db_lookup=true` in the app log. Clear the benchmark keys before every repeated miss trial. The clear script assumes raw short codes as Redis keys, matching the current handler.
-
-Do not extend a miss trial beyond the available unique dataset without creating more mappings: 1,500 codes cover about 75 seconds at 20 requests per second.
-
-### Repeat, inspect, and compare
-
-Repeat each scenario three times, changing result filenames to `-2.txt` and `-3.txt`. Warm up before each trial, and clear benchmark cache entries again before each miss trial. Let each measured command finish naturally; its redirected output means the terminal is quiet for about one minute.
-
-Watch progress from another terminal if needed:
-
-```bash
-tail -f results/postgres-1.txt
-```
-
-Ctrl+C in the watching terminal stops only `tail`. Ctrl+C in the benchmark terminal interrupts the test and produces partial results.
-
-Extract summaries:
-
-```bash
-for scenario in postgres hit miss; do
-  for trial in 1 2 3; do
-    file="results/${scenario}-${trial}.txt"
-    echo
-    echo "$scenario - trial $trial"
-    if [ -f "$file" ]; then
-      grep -E 'http_req_duration\.|http_req_failed\.|dropped_iterations\.|http_reqs\.' "$file"
-    else
-      echo "Result file missing"
-    fi
-  done
-done
-```
-
-Record median (`med`), p95, failed requests, request count, and dropped iterations. Require all checks to pass, zero failed requests, zero dropped iterations, and a completed duration before treating a run as a successful full trial. A nonzero k6 exit code requires inspecting the full result file and app logs.
-
-| Scenario | Trial | Requests | Median | p95 | Failed requests | Complete? |
-| --- | --- | --- | --- | --- | --- | --- |
-| PostgreSQL only | | | | | | |
-| Cache hit | | | | | | |
-| Cache miss | | | | | | |
-
-Keep workload, machine conditions, and logging consistent. Compare successful full trials separately from failures and interrupted runs. A cache miss includes Redis lookup, PostgreSQL lookup, and a cache write; it is not the PostgreSQL-only baseline. Cache hits may primarily reduce database load rather than substantially improve local latency.
-
-### Initial observations
-
-User-reported completed first trials at about 20 requests per second:
-
-| Scenario | Requests | Median | p95 | Failed requests |
-| --- | --- | --- | --- | --- |
-| PostgreSQL only, trial 1 | 1200 | 1.88 ms | 2.62 ms | 0 |
-| Cache hit, trial 1 | 1201 | 1.84 ms | 2.33 ms | 0 |
-
-Later trials were stopped manually and the full three-trial comparison was not completed. The reported PostgreSQL trial 2 also contained 32 failed requests out of 1201; that remains a separate reliability finding. These observations are exploratory, not evidence of a repeatable performance improvement.
