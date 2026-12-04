@@ -59,10 +59,23 @@ func main() {
 	// handler for short url
 	mux.HandleFunc("GET /{hash}", h.HandleRedirect)
 
+	instance, hostnameErr := os.Hostname()
+	if hostnameErr != nil {
+		log.Fatal(hostnameErr)
+	}
+
+	handler := http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
+		res.Header().Set("X-App-Instance", instance)
+		log.Printf("instance=%s method=%s path=%s",
+			instance, req.Method, req.URL.Path)
+
+		mux.ServeHTTP(res, req)
+	})
+
 	// server log
 	srv := &http.Server{
 		Addr:              ":8090",
-		Handler:           mux,
+		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

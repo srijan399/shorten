@@ -1,0 +1,98 @@
+    i New version 1.30.0 available (installed version is 1.28.0) at https://github.com/docker/scout-cli
+    ...Storing image for indexing
+    ✓ Image stored for indexing
+    ...Indexing
+    ✓ Indexed 141 packages
+    ✗ Detected 5 vulnerable packages with a total of 9 vulnerabilities
+
+
+## Overview
+
+                   │        Analyzed Image        
+───────────────────┼──────────────────────────────
+ Target            │  local://shorten-app:latest  
+   digest          │  215957934325                
+   platform        │ linux/amd64                  
+   vulnerabilities │    0C     9H     0M     0L   
+   size            │ 46 MB                        
+   packages        │ 141                          
+
+
+## Packages and Vulnerabilities
+
+   0C     3H     0M     0L  openssl 3.0.22-1~deb12u2
+pkg:deb/debian/openssl@3.0.22-1~deb12u2?os_distro=bookworm&os_name=debian&os_version=12
+
+    ✗ HIGH CVE-2026-107493
+      https://scout.docker.com/v/CVE-2026-107493?s=debian&n=openssl&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+    ✗ HIGH CVE-2026-84786
+      https://scout.docker.com/v/CVE-2026-84786?s=debian&n=openssl&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+    ✗ HIGH CVE-2026-107496
+      https://scout.docker.com/v/CVE-2026-107496?s=debian&n=openssl&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+
+   0C     2H     0M     0L  util-linux 2.38.1-5+deb12u3
+pkg:deb/debian/util-linux@2.38.1-5%2Bdeb12u3?os_distro=bookworm&os_name=debian&os_version=12
+
+    ✗ HIGH CVE-2026-53615
+      https://scout.docker.com/v/CVE-2026-53615?s=debian&n=util-linux&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+    ✗ HIGH CVE-2026-53613
+      https://scout.docker.com/v/CVE-2026-53613?s=debian&n=util-linux&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+
+   0C     2H     0M     0L  zlib 1:1.2.13.dfsg-1
+pkg:deb/debian/zlib@1%3A1.2.13.dfsg-1?os_distro=bookworm&os_name=debian&os_version=12
+
+    ✗ HIGH CVE-2026-85091
+      https://scout.docker.com/v/CVE-2026-85091?s=debian&n=zlib&ns=debian&t=deb&osn=debian&osv=12&vr=%3C1%3A1.2.13.dfsg-1%2Bdeb12u1
+      Affected range : <1:1.2.13.dfsg-1+deb12u1 
+      Fixed version  : 1:1.2.13.dfsg-1+deb12u1  
+    
+    ✗ HIGH CVE-2026-76844
+      https://scout.docker.com/v/CVE-2026-76844?s=debian&n=zlib&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+
+   0C     1H     0M     0L  glibc 2.36-9+deb12u14
+pkg:deb/debian/glibc@2.36-9%2Bdeb12u14?os_distro=bookworm&os_name=debian&os_version=12
+
+    ✗ HIGH CVE-2026-84243
+      https://scout.docker.com/v/CVE-2026-84243?s=debian&n=glibc&ns=debian&t=deb&osn=debian&osv=12&vr=%3E0
+      Affected range : >0        
+      Fixed version  : not fixed 
+    
+
+   0C     1H     0M     0L  pam 1.5.2-6+deb12u2
+pkg:deb/debian/pam@1.5.2-6%2Bdeb12u2?os_distro=bookworm&os_name=debian&os_version=12
+
+    ✗ HIGH CVE-2025-6020
+      https://scout.docker.com/v/CVE-2025-6020?s=debian&n=pam&ns=debian&t=deb&osn=debian&osv=12&vr=%3C1.5.2-6%2Bdeb12u3
+      Affected range : <1.5.2-6+deb12u3 
+      Fixed version  : 1.5.2-6+deb12u3  
+    
+
+
+9 vulnerabilities found in 5 packages
+  CRITICAL  0 
+  HIGH      9 
+  MEDIUM    0 
+  LOW       0 
+
+
+What's next:
+    View base image update recommendations → docker scout recommendations local://shorten-app:latest
+

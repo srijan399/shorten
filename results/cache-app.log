@@ -2935,3 +2935,4 @@
 2026/12/05 02:03:55 redirect source=cache_miss db_lookup=true duration=812.51µs
 2026/12/05 02:03:55 redirect source=cache_miss db_lookup=true duration=2.62622ms
 2026/12/05 02:03:55 redirect source=cache_miss db_lookup=true duration=2.752936ms
+signal: interrupt

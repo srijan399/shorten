@@ -1,0 +1,81 @@
+ Image shorten-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 504B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 675B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26-bookworm
+#3 ...
+
+#4 [auth] library/golang:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/debian:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#6 DONE 1.6s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26-bookworm
+#3 DONE 1.6s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 298B done
+#7 DONE 0.0s
+
+#8 [builder 1/6] FROM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+#8 DONE 0.0s
+
+#9 [runtime 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 14.86kB done
+#10 DONE 0.0s
+
+#11 [builder 2/6] WORKDIR /src
+#11 CACHED
+
+#12 [builder 3/6] COPY go.mod go.sum ./
+#12 CACHED
+
+#13 [builder 4/6] RUN go mod download
+#13 CACHED
+
+#14 [builder 5/6] COPY . .
+#14 DONE 0.0s
+
+#15 [builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/shortener .
+#15 DONE 21.7s
+
+#16 [runtime 2/4] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates     && rm -rf /var/lib/apt/lists/*
+#16 CACHED
+
+#17 [runtime 3/4] WORKDIR /app
+#17 CACHED
+
+#18 [runtime 4/4] COPY --from=builder /out/shortener /app/shortener
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers 0.1s done
+#19 writing image sha256:21595793432542bbea90be67e48d3661cf0386e1dcd011aff6396d40e8f0457f done
+#19 naming to docker.io/library/shorten-app done
+#19 DONE 0.1s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image shorten-app Built 
+ Container shorten-postgres-1 Running 
+ Container shorten-redis-1 Running 
+ Container shorten-app-1 Creating 
+ Container shorten-app-1 Created 
+ Container shorten-postgres-1 Waiting 
+ Container shorten-redis-1 Waiting 
+ Container shorten-redis-1 Healthy 
+ Container shorten-postgres-1 Healthy 
+ Container shorten-app-1 Starting 
+ Container shorten-app-1 Started 

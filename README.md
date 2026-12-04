@@ -1,5 +1,7 @@
 # URL shortener
-### inspiration behind: 
+
+### inspiration behind:
+
 was going through alex xu's book - read the chapter on url shortening and decided to implement from first principles in go.
 
 A Go URL shortener backed by PostgreSQL, with Redis cache-aside lookups on redirects.
@@ -33,138 +35,99 @@ Run commands from the project root in WSL.
    docker compose ps
    ```
 
-3. Export the application environment and start Go:
+Default API: http://localhost:8090. Set `APP_PORT` and `BASE_URL` together if changing the public address. Compose supplies container credentials; do not commit `.env`.
 
-   ```bash
-   set -a
-   source .env
-   set +a
-   go run .
-   ```
+## Common commands
 
-   Only source your own trusted environment file. Keep this terminal open while the server runs. Stop it with Ctrl+C before restarting on the same port.
+```bash
+docker compose logs -f nginx app                       # Ctrl+C stops log viewing.
+docker compose up -d --build --scale app=3 app nginx    # Rebuild app.
+docker compose exec nginx nginx -t                     # Validate nginx config.
+docker compose exec nginx nginx -s reload              # Apply nginx config edits.
+docker compose down                                   # Stop everything; retain data.
+```
 
-   The app currently checks Redis at startup even when `CACHE_ENABLED=false`; keep Redis running for all three benchmark scenarios.
+`docker compose down -v` also deletes database and other named-volume data.
 
-## API smoke checks
-
-Create a mapping using the actual request field, `long_url`:
+## API and replica checks
 
 ```bash
 curl -i http://localhost:8090/shorten \
   -H 'Content-Type: application/json' \
-  -d '{"long_url":"https://example.com/benchmark/test"}'
-```
+  -d '{"long_url":"https://example.com/test"}'
 
-Expect 201 for a new mapping or 200 for an existing one, with `short_url` in the JSON response. Repeat the same request and confirm the code is reused.
-
-Request the returned URL without `-L`:
-
-```bash
 curl -i http://localhost:8090/REPLACE_WITH_CODE
 ```
 
-Expect 302 and a `Location` header containing the destination. An unknown code should return 404. The current validator accepts HTTP and HTTPS URLs.
+Expect 201 for creation, 200 for duplicates, 302 for redirects, and 404 for unknown codes. Do not use `curl -L` when measuring redirects.
 
-## Build checks
+Check that requests reach different replicas:
 
 ```bash
-go test ./...
-git diff --check
+for request in $(seq 1 12); do
+  curl -sS -D - -o /dev/null http://localhost:8090/ |
+    tr -d '\r' | grep -i '^X-App-Instance:'
+done
 ```
 
-Packages without test files are compiled by `go test`; this does not verify live database or cache behavior.
+Stop one replica, repeat requests, then restore it:
 
-## Cache behavior checks
+```bash
+victim=$(docker compose ps -q app | head -n 1)
+docker stop "$victim"
+# Repeat the API/replica checks; remaining instances should serve requests.
+docker start "$victim"
+# Allow a few seconds, then repeat to confirm the instance rejoins.
+```
 
-With caching enabled:
+## Cache checks
 
-1. Delete one known mapping's Redis key with `docker compose exec redis redis-cli DEL CODE`.
-2. Request the mapping: logs should report `source=cache_miss db_lookup=true`.
-3. Request it again: logs should report `source=cache_hit db_lookup=false`.
-4. Inspect expiry with `docker compose exec redis redis-cli TTL CODE`. The current handler uses a five-minute TTL.
-5. Stop Redis after the app has started using `docker compose stop redis`. Valid codes should still redirect through PostgreSQL, and unknown codes should still return 404. Observe fallback latency.
-6. Restore Redis using `docker compose start redis`.
+```bash
+docker compose exec redis redis-cli DEL REPLACE_WITH_CODE
+curl -i http://localhost:8090/REPLACE_WITH_CODE  # Miss; PostgreSQL lookup.
+curl -i http://localhost:8090/REPLACE_WITH_CODE  # Hit; no PostgreSQL lookup.
+docker compose exec redis redis-cli TTL REPLACE_WITH_CODE
+```
 
-Redis persistence may restore unexpired cache entries after restart, so a restart alone does not guarantee a cold cache. Do not use `docker compose down -v` to clear the cache: it also deletes PostgreSQL and other project volumes.
+Logs report `cache_hit`, `cache_miss`, or `cache_error`. To test fallback, stop Redis after the apps have started, test valid/unknown codes, then restore it:
 
-## Redirect benchmarks
+```bash
+docker compose stop redis
+# Repeat redirect and 404 checks.
+docker compose start redis
+```
 
-Install k6 using the [official installation instructions](https://grafana.com/docs/k6/latest/set-up/install-k6/) and verify it with `k6 version`.
+## Benchmarks
 
-Use two WSL terminals in the project root: Terminal 1 runs Go, Terminal 2 runs k6. Export `.env` in Terminal 1 as shown above.
-
-### Prepare the dataset
-
-While the app is running, execute in Terminal 2:
+Keep the same three-replica setup for every scenario. Create 1,500 mappings once while the API is running:
 
 ```bash
 mkdir -p results
 python3 benchmarks/seed.py
 ```
 
-This inserts 1,500 mappings and writes `benchmarks/codes.json`. Run it once for a comparison set; rerunning adds a fresh dataset. Do not reseed between scenarios. If the database is reset, seed again.
-
-### Workload and measurement boundaries
-
-`benchmarks/redirect.js` sends 20 requests per second, checks for 302 and a Location header, and disables redirect following. A 60-second run produces approximately 1,200 requests; boundary scheduling may add one request.
-
-- `MODE=hit` reuses one code. It does not control whether the application uses Redis.
-- `MODE=miss` selects a different code for each request. The selected keys must be absent from Redis first.
-- `CACHE_ENABLED=false` bypasses Redis reads and writes in the application.
-- `DURATION` controls each run; the default is 60 seconds.
-- `BASE_URL` changes the benchmark target; the default is http://localhost:8090.
-
-Handler logs measure server execution. k6's `http_req_duration` measures HTTP sending, waiting, and receiving, excluding initial connection setup. Neither follows the destination website in this test.
-
-### PostgreSQL-only baseline
-
-Stop the previous app with Ctrl+C. In Terminal 1:
+PostgreSQL only; bypass Redis without stopping it:
 
 ```bash
-CACHE_ENABLED=false go run . 2>results/postgres-app.log
-```
-
-In Terminal 2, warm up separately and measure:
-
-```bash
+CACHE_ENABLED=false docker compose up -d --scale app=3 app nginx
 k6 run -e MODE=hit -e DURATION=10s benchmarks/redirect.js
 k6 run -e MODE=hit -e DURATION=60s benchmarks/redirect.js >results/postgres-1.txt 2>&1
-result=$?
-echo "PostgreSQL trial 1: exit=$result"
 ```
 
-Verify `source=postgres_only db_lookup=true` in `results/postgres-app.log`.
-
-### Cache hits
-
-Stop the baseline app. In Terminal 1:
+Cache hits; warm the cache first:
 
 ```bash
-CACHE_ENABLED=true go run . 2>results/cache-app.log
-```
-
-In Terminal 2:
-
-```bash
+CACHE_ENABLED=true docker compose up -d --scale app=3 app nginx
 k6 run -e MODE=hit -e DURATION=10s benchmarks/redirect.js
 k6 run -e MODE=hit -e DURATION=60s benchmarks/redirect.js >results/hit-1.txt 2>&1
-result=$?
-echo "Cache-hit trial 1: exit=$result"
 ```
 
-Warm-up fills the selected entry. Start measurement immediately afterward so it remains within the five-minute TTL. Verify `source=cache_hit db_lookup=false` in the app log.
-
-### Cache misses
-
-Keep caching enabled. Warm connections first, then delete only benchmark keys, outside the measured run:
+Cache misses; clear only benchmark keys after warming connections:
 
 ```bash
 k6 run -e MODE=hit -e DURATION=10s benchmarks/redirect.js
 python3 benchmarks/clear_cache.py
 k6 run -e MODE=miss -e DURATION=60s benchmarks/redirect.js >results/miss-1.txt 2>&1
-result=$?
-echo "Cache-miss trial 1: exit=$result"
 ```
 
 Verify `source=cache_miss db_lookup=true` in the app log. Clear the benchmark keys before every repeated miss trial. The clear script assumes raw short codes as Redis keys, matching the current handler.

@@ -1,0 +1,234 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 811B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26-bookworm
+#2 ...
+
+#3 [auth] library/debian:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/golang:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#5 DONE 2.8s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26-bookworm
+#2 DONE 3.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 298B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 26.03kB 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 1/4] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#8 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#8 sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 5.65kB / 5.65kB done
+#8 sha256:311f7a192fd9a92b165a86b32fa3aae9005b11849bfb1db2d4fd784559ee464f 1.02kB / 1.02kB done
+#8 sha256:b1cc73e64d14d8ef890b767427fe0cc67eb4b78ee513cc7166e739f25e2de095 453B / 453B done
+#8 DONE 0.1s
+
+#9 [builder 1/6] FROM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+#9 resolve docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52 0.0s done
+#9 sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52 6.53kB / 6.53kB done
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 0B / 48.53MB 0.2s
+#9 sha256:66c04b389c4b0a2e0f0d51f3a37de0109650887a321b2a3b8cd9f573d7490a01 2.32kB / 2.32kB done
+#9 sha256:700238531223c52ae1d664d7568dd343614e8cc9752a11520123519c636f85a8 3.06kB / 3.06kB done
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 0B / 23.87MB 0.2s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 0B / 64.43MB 0.2s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 4.19MB / 48.53MB 0.8s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 2.10MB / 23.87MB 1.0s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 4.19MB / 23.87MB 1.6s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 4.19MB / 64.43MB 1.9s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 8.39MB / 64.43MB 2.5s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 6.29MB / 23.87MB 2.8s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 12.58MB / 64.43MB 3.5s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 17.83MB / 64.43MB 4.4s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 8.39MB / 23.87MB 4.9s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 7.34MB / 48.53MB 5.1s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 23.07MB / 64.43MB 5.1s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 27.26MB / 64.43MB 5.7s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 10.49MB / 23.87MB 5.8s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 31.46MB / 64.43MB 6.4s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 12.58MB / 23.87MB 6.6s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 14.68MB / 23.87MB 7.1s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 36.70MB / 64.43MB 7.3s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 10.49MB / 48.53MB 7.8s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 16.78MB / 23.87MB 7.8s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 40.89MB / 64.43MB 8.4s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 18.87MB / 23.87MB 8.7s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 20.97MB / 23.87MB 9.3s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 13.63MB / 48.53MB 9.4s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 45.09MB / 64.43MB 9.6s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 23.07MB / 23.87MB 10.0s
+#9 sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 23.87MB / 23.87MB 10.1s done
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 0B / 92.68MB 10.1s
+#9 ...
+
+#10 [runtime 2/4] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates     && rm -rf /var/lib/apt/lists/*
+#10 1.557 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#10 1.850 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#10 1.957 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#10 2.056 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#10 4.080 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#10 4.152 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#10 5.322 Fetched 9425 kB in 4s (2289 kB/s)
+#10 5.322 Reading package lists...
+#10 6.257 Reading package lists...
+#10 7.014 Building dependency tree...
+#10 7.283 Reading state information...
+#10 7.435 The following additional packages will be installed:
+#10 7.435   libssl3 openssl
+#10 7.473 The following NEW packages will be installed:
+#10 7.474   ca-certificates libssl3 openssl
+#10 7.601 0 upgraded, 3 newly installed, 0 to remove and 6 not upgraded.
+#10 7.601 Need to get 3643 kB of archives.
+#10 7.601 After this operation, 8955 kB of additional disk space will be used.
+#10 7.601 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#10 8.172 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#10 8.433 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#10 8.761 debconf: delaying package configuration, since apt-utils is not installed
+#10 8.783 Fetched 3643 kB in 1s (3693 kB/s)
+#10 8.817 Selecting previously unselected package libssl3:amd64.
+#10 8.817 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#10 8.889 Preparing to unpack .../libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#10 8.898 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 9.108 Selecting previously unselected package openssl.
+#10 9.109 Preparing to unpack .../openssl_3.0.22-1~deb12u2_amd64.deb ...
+#10 9.113 Unpacking openssl (3.0.22-1~deb12u2) ...
+#10 9.288 Selecting previously unselected package ca-certificates.
+#10 9.290 Preparing to unpack .../ca-certificates_20250419~deb12u2_all.deb ...
+#10 9.295 Unpacking ca-certificates (20250419~deb12u2) ...
+#10 9.424 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#10 9.435 Setting up openssl (3.0.22-1~deb12u2) ...
+#10 9.452 Setting up ca-certificates (20250419~deb12u2) ...
+#10 9.651 debconf: unable to initialize frontend: Dialog
+#10 9.651 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#10 9.651 debconf: falling back to frontend: Readline
+#10 9.651 debconf: unable to initialize frontend: Readline
+#10 9.651 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#10 9.651 debconf: falling back to frontend: Teletype
+#10 10.12 Updating certificates in /etc/ssl/certs...
+#10 ...
+
+#9 [builder 1/6] FROM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 16.78MB / 48.53MB 10.6s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 49.28MB / 64.43MB 10.6s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 53.48MB / 64.43MB 11.3s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 19.92MB / 48.53MB 11.5s
+#9 ...
+
+#10 [runtime 2/4] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates     && rm -rf /var/lib/apt/lists/*
+#10 10.96 148 added, 0 removed; done.
+#10 11.02 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#10 11.07 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#10 11.08 Updating certificates in /etc/ssl/certs...
+#10 11.58 0 added, 0 removed; done.
+#10 11.58 Running hooks in /etc/ca-certificates/update.d...
+#10 11.59 done.
+#10 DONE 11.7s
+
+#9 [builder 1/6] FROM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+#9 ...
+
+#11 [runtime 3/4] WORKDIR /app
+#11 DONE 0.0s
+
+#9 [builder 1/6] FROM docker.io/library/golang:1.26-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 57.67MB / 64.43MB 12.2s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 5.24MB / 92.68MB 12.2s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 23.07MB / 48.53MB 12.5s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 26.21MB / 48.53MB 13.4s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 61.87MB / 64.43MB 13.5s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 10.49MB / 92.68MB 13.9s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 29.36MB / 48.53MB 14.0s
+#9 sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 64.43MB / 64.43MB 14.3s done
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 0B / 67.42MB 14.3s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 32.51MB / 48.53MB 14.7s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 35.65MB / 48.53MB 15.4s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 15.73MB / 92.68MB 15.4s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 38.80MB / 48.53MB 16.0s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 4.19MB / 67.42MB 16.5s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 41.94MB / 48.53MB 16.8s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 20.97MB / 92.68MB 16.8s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 45.09MB / 48.53MB 17.5s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 8.39MB / 67.42MB 18.0s
+#9 sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 48.53MB / 48.53MB 18.4s done
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 26.21MB / 92.68MB 18.4s
+#9 sha256:fb74d42ba6258e3d98190a5d88429799c756fa91221dc3a74691e1ad9164226e 0B / 126B 18.4s
+#9 extracting sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b
+#9 sha256:fb74d42ba6258e3d98190a5d88429799c756fa91221dc3a74691e1ad9164226e 126B / 126B 18.7s done
+#9 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0B / 32B 18.7s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 12.58MB / 67.42MB 19.0s
+#9 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 19.0s done
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 31.46MB / 92.68MB 19.7s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 16.78MB / 67.42MB 19.7s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 20.97MB / 67.42MB 20.4s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 36.70MB / 92.68MB 20.8s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 25.17MB / 67.42MB 21.2s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 41.94MB / 92.68MB 21.9s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 29.36MB / 67.42MB 21.9s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 33.55MB / 67.42MB 22.7s
+#9 extracting sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b 4.1s done
+#9 extracting sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 0.1s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 47.19MB / 92.68MB 22.9s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 37.75MB / 67.42MB 23.4s
+#9 extracting sha256:bdae095a5e1967682906bd4de72089b39695c9f840e0639c2cae2c959288ec67 0.9s done
+#9 extracting sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 52.43MB / 92.68MB 24.1s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 41.94MB / 67.42MB 24.2s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 46.14MB / 67.42MB 25.0s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 57.67MB / 92.68MB 25.1s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 50.33MB / 67.42MB 25.9s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 62.91MB / 92.68MB 26.1s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 54.53MB / 67.42MB 27.0s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 68.16MB / 92.68MB 28.1s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 58.72MB / 67.42MB 28.6s
+#9 extracting sha256:db1d5603818e4025d8c8e4b5578914535e7e3466d860768e69f957f49fc5fac8 4.9s done
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 73.40MB / 92.68MB 29.0s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 62.91MB / 67.42MB 29.4s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 78.64MB / 92.68MB 30.2s
+#9 sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 67.42MB / 67.42MB 30.1s done
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 84.93MB / 92.68MB 30.8s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 90.18MB / 92.68MB 31.3s
+#9 sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 92.68MB / 92.68MB 31.5s done
+#9 extracting sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513
+#9 extracting sha256:7827cb62a8696c977f3e5f9625f9dfda6be83f34cb921ab5e6552267ac1f2513 4.4s done
+#9 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21
+#9 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 5.2s
+#9 extracting sha256:6dbc954da649613d4c282586205a0e44ab2d9d17be5dfde8d18d13f7461fad21 9.2s done
+#9 extracting sha256:fb74d42ba6258e3d98190a5d88429799c756fa91221dc3a74691e1ad9164226e
+#9 extracting sha256:fb74d42ba6258e3d98190a5d88429799c756fa91221dc3a74691e1ad9164226e done
+#9 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#9 DONE 45.9s
+
+#12 [builder 2/6] WORKDIR /src
+#12 DONE 0.1s
+
+#13 [builder 3/6] COPY go.mod go.sum ./
+#13 DONE 0.0s
+
+#14 [builder 4/6] RUN go mod download
+#14 DONE 4.6s
+
+#15 [builder 5/6] COPY . .
+#15 DONE 0.1s
+
+#16 [builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /out/shortener .
+#16 DONE 25.8s
+
+#17 [runtime 4/4] COPY --from=builder /out/shortener /app/shortener
+#17 DONE 0.2s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.4s done
+#18 writing image sha256:c27251bf514390f1721547414640076c338f8681bd035bf7c94aa663271269b5 done
+#18 naming to docker.io/library/shorten:dev 0.0s done
+#18 DONE 0.6s
